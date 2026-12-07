@@ -1,6 +1,0 @@
-python-telegram-bot==21.6
-requests==2.32.3
-urllib3==2.2.3
-deep-translator==1.11.4
-gTTS==2.5.3
-nest-asyncio==1.6.0

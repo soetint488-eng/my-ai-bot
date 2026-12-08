@@ -204,8 +204,6 @@ def is_allowed(update: Update) -> bool:
     if ALLOWED_USER_ID == 0:
         return True
     return bool(update.effective_user and update.effective_user.id == ALLOWED_USER_ID)
-
-
 def _channel_chat_id() -> str | int | None:
     if not FORCE_CHANNEL:
         return None
@@ -449,7 +447,8 @@ async def download_whisper_model_with_ui(
     dl_task = asyncio.create_task(asyncio.to_thread(_worker))
     spin_frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
     tick = 0
-while not dl_task.done():
+
+    while not dl_task.done():
         tick += 1
         spin = spin_frames[tick % len(spin_frames)]
         done_b = progress_state["done_bytes"]
@@ -515,8 +514,6 @@ while not dl_task.done():
     except Exception:
         pass
     return True
-
-
 def fmt_srt_ts(sec: float) -> str:
     sec = max(0.0, sec)
     ms = int(round((sec - int(sec)) * 1000))
@@ -684,6 +681,8 @@ def _tr_mymemory(text: str) -> str | None:
     if tr and "MYMEMORY WARNING" not in tr.upper():
         return tr
     return None
+
+
 def translate_with_backoff(
     text: str,
     cache: dict[str, str],
@@ -805,8 +804,6 @@ def translate_srt_sync(
 
     srt_out.write_text("\n\n".join(out_blocks) + "\n", encoding="utf-8")
     return len(out_blocks)
-
-
 def parse_srt_ts_to_sec(ts_str: str) -> float:
     m = re.match(r"(\d+):(\d+):(\d+)[,.](\d+)", ts_str.strip())
     if not m:
@@ -1108,8 +1105,6 @@ def _escape_drawtext(text: str) -> str:
         .replace("[", "\\[")
         .replace("]", "\\]")
     )
-
-
 def burn_sub_watermark_and_tts(
     video_in: Path,
     srt_my: Path,
@@ -1139,7 +1134,8 @@ def burn_sub_watermark_and_tts(
             ui.update(log_tag="STYLE", log_note="Noto Sans Myanmar style & margin patch ထည့်နေသည်..."),
             loop,
         )
-ass_lines = []
+
+    ass_lines = []
     for line in ass_file.read_text(encoding="utf-8", errors="replace").splitlines():
         if line.startswith("Style: Default,"):
             parts = line.split(",")
@@ -1241,8 +1237,9 @@ ass_lines = []
         ]
 
     subprocess.run(cmd, check=True, timeout=7200)
+```[span_5](start_span)[span_5](end_span)
 
-
+---```python
 async def send_video_with_eta(msg, out_mp4: Path, caption: str, ui: LiveUI) -> None:
     size_bytes = out_mp4.stat().st_size if out_mp4.exists() else 0
     size_mb = max(0.1, size_bytes / (1024 * 1024))
@@ -1370,7 +1367,7 @@ async def run_whisper_with_ui(
                 log_note=f"seg#{line_count} [{ts_short}]: {raw_seg}",
             )
 
-    rc = await proc.wait()
+rc = await proc.wait()
     if rc != 0:
         raise RuntimeError(f"whisper-cli exited with code {rc}")
     return detected_lang
@@ -1542,6 +1539,8 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
                 await query.answer(f"⬇️ {fname} ကို Download စတင်ဆွဲနေပါပြီ...")
                 loop = asyncio.get_running_loop()
                 asyncio.create_task(download_whisper_model_with_ui(query.message, user.id, model_key, loop))
+
+
 async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not is_allowed(update):
         return
@@ -1610,7 +1609,7 @@ async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             log_note=f"Model={active_model_path.name} ({active_lang_code}) | GET {in_mp4.name}",
             force=True,
         )
-        tg_file = await msg.video.get_file(read_timeout=600, write_timeout=600, connect_timeout=120, pool_timeout=120)
+tg_file = await msg.video.get_file(read_timeout=600, write_timeout=600, connect_timeout=120, pool_timeout=120)
         await tg_file.download_to_drive(
             custom_path=str(in_mp4),
             read_timeout=600,
@@ -1795,3 +1794,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+```[span_6](start_span)[span_6](end_span)
+
+---
+
+### Copy ကူးထည့်တဲ့အခါ သတိပြုရန်
+* အပိုင်း (၁) ကနေ (၅) အထိ ကြားမှာ လိုင်းလွတ် (blank line) ဒါမှမဟုတ် စာသားအပိုတွေ မပါအောင် အစဉ်လိုက် ပေါင်းထည့်ပါ[span_7](start_span)[span_7](end_span)။
+* `IndentationError` ဖြစ်ခဲ့တဲ့ `download_whisper_model_with_ui` ထဲက `while not dl_task.done():` loop ကိုလည်း အပိုင်း (၂) ထဲမှာ indentation မှန်အောင် ပြန်ညှိပေးထားပါတယ်[span_8](start_span)[span_8](end_span)။

@@ -133,8 +133,6 @@ def build_http_session() -> requests.Session:
 
 
 HTTP_SESSION = build_http_session()
-
-
 def load_json_dict(path: Path) -> dict[str, str]:
     if path.exists():
         try:
@@ -204,6 +202,8 @@ def is_allowed(update: Update) -> bool:
     if ALLOWED_USER_ID == 0:
         return True
     return bool(update.effective_user and update.effective_user.id == ALLOWED_USER_ID)
+
+
 def _channel_chat_id() -> str | int | None:
     if not FORCE_CHANNEL:
         return None
@@ -376,8 +376,6 @@ def render_model_card(user_id: int | None) -> str:
         "<code>❯ ကြိုက်နှစ်သက်ရာ Model ကို နှိပ်ရွေးပါ █</code>",
     ]
     return "\n".join(lines)
-
-
 def fmt_elapsed(sec: float) -> str:
     sec = max(0, int(sec))
     m, s = divmod(sec, 60)
@@ -514,6 +512,8 @@ async def download_whisper_model_with_ui(
     except Exception:
         pass
     return True
+
+
 def fmt_srt_ts(sec: float) -> str:
     sec = max(0.0, sec)
     ms = int(round((sec - int(sec)) * 1000))
@@ -641,8 +641,6 @@ class LiveUI:
             await self.msg.edit_text(self.render(), parse_mode="HTML")
         except Exception:
             pass
-
-
 def normalize_for_dedup(text: str) -> str:
     cleaned = re.sub(r"^[\s\-–—•*]+", "", text)
     cleaned = re.sub(r"\s+", " ", cleaned).strip().lower()
@@ -1094,8 +1092,6 @@ def build_myanmar_tts_track(
     )
 
     return out_wav if out_wav.exists() else None
-
-
 def _escape_drawtext(text: str) -> str:
     return (
         text.replace("\\", "\\\\")
@@ -1105,6 +1101,8 @@ def _escape_drawtext(text: str) -> str:
         .replace("[", "\\[")
         .replace("]", "\\]")
     )
+
+
 def burn_sub_watermark_and_tts(
     video_in: Path,
     srt_my: Path,
@@ -1237,7 +1235,7 @@ def burn_sub_watermark_and_tts(
         ]
 
     subprocess.run(cmd, check=True, timeout=7200)
-```[span_5](start_span)[span_5](end_span)
+
 
 async def send_video_with_eta(msg, out_mp4: Path, caption: str, ui: LiveUI) -> None:
     size_bytes = out_mp4.stat().st_size if out_mp4.exists() else 0
@@ -1294,8 +1292,6 @@ async def send_video_with_eta(msg, out_mp4: Path, caption: str, ui: LiveUI) -> N
         )
 
     await task
-
-
 async def run_whisper_with_ui(
     whisper_prefix: Path,
     wav_16k: Path,
@@ -1366,7 +1362,7 @@ async def run_whisper_with_ui(
                 log_note=f"seg#{line_count} [{ts_short}]: {raw_seg}",
             )
 
-rc = await proc.wait()
+    rc = await proc.wait()
     if rc != 0:
         raise RuntimeError(f"whisper-cli exited with code {rc}")
     return detected_lang
@@ -1608,7 +1604,7 @@ async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             log_note=f"Model={active_model_path.name} ({active_lang_code}) | GET {in_mp4.name}",
             force=True,
         )
-tg_file = await msg.video.get_file(read_timeout=600, write_timeout=600, connect_timeout=120, pool_timeout=120)
+        tg_file = await msg.video.get_file(read_timeout=600, write_timeout=600, connect_timeout=120, pool_timeout=120)
         await tg_file.download_to_drive(
             custom_path=str(in_mp4),
             read_timeout=600,
@@ -1793,10 +1789,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-```[span_6](start_span)[span_6](end_span)
-
----
-
-### Copy ကူးထည့်တဲ့အခါ သတိပြုရန်
-* အပိုင်း (၁) ကနေ (၅) အထိ ကြားမှာ လိုင်းလွတ် (blank line) ဒါမှမဟုတ် စာသားအပိုတွေ မပါအောင် အစဉ်လိုက် ပေါင်းထည့်ပါ[span_7](start_span)[span_7](end_span)။
-* `IndentationError` ဖြစ်ခဲ့တဲ့ `download_whisper_model_with_ui` ထဲက `while not dl_task.done():` loop ကိုလည်း အပိုင်း (၂) ထဲမှာ indentation မှန်အောင် ပြန်ညှိပေးထားပါတယ်[span_8](start_span)[span_8](end_span)။

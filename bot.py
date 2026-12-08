@@ -1239,7 +1239,6 @@ def burn_sub_watermark_and_tts(
     subprocess.run(cmd, check=True, timeout=7200)
 ```[span_5](start_span)[span_5](end_span)
 
----```python
 async def send_video_with_eta(msg, out_mp4: Path, caption: str, ui: LiveUI) -> None:
     size_bytes = out_mp4.stat().st_size if out_mp4.exists() else 0
     size_mb = max(0.1, size_bytes / (1024 * 1024))

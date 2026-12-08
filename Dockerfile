@@ -14,9 +14,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-noto-extra \
     && rm -rf /var/lib/apt/lists/*
 
-# whisper.cpp build
+# whisper.cpp build (portable CPU flags to prevent SIGILL / exit code -4 on Render)
 RUN git clone --depth 1 https://github.com/ggerganov/whisper.cpp.git /root/whisper.cpp \
-    && cmake -B /root/whisper.cpp/build -S /root/whisper.cpp -DWHISPER_BUILD_EXAMPLES=ON \
+    && cmake -B /root/whisper.cpp/build -S /root/whisper.cpp \
+       -DWHISPER_BUILD_EXAMPLES=ON \
+       -DGGML_NATIVE=OFF \
     && cmake --build /root/whisper.cpp/build --target whisper-cli -j 2
 
 COPY requirements.txt .
